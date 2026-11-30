@@ -291,7 +291,8 @@ Artifact SHA-256 hashes (regenerate with the commands above):
 Rust generates a fixed DRSample state and independently checks challenge
 responses. CUDA C++ scans state on one GPU. This is an experimental full-state
 challenge, not a proof that every accepted response read the full state in HBM.
-No GPU measurements have been collected. CUDA compilation is untested here.
+The maintainer reports H100 hardware runs below. CUDA compilation and GPU
+execution have not been independently repeated in the local development environment.
 
 ```sh
 cargo test
@@ -334,7 +335,7 @@ this is not a CUDA compilation or hardware test.
 
 Still outstanding: GPU recomputation, retained-fraction sweeps, pinned double
 buffers and overlapping transfers, full hardware metadata,
-three setup-seed orchestration, hardware validation and large-state runs.
+three setup-seed orchestration and independently archived hardware validation.
 Do not interpret the document's S-BT expression as a DRSample bound: local
 recomputation and CPU-only answering remain alternatives. No soundness theorem
 for the XOR response is claimed. The new CUDA/Rust path is an initial backend,
@@ -377,3 +378,65 @@ CUDA is taken from PATH or /usr/local/cuda/bin/nvcc. Rust, Python 3.11 or newer,
 and an available H100 are required. Commands resolve project paths from the
 script location; summary paths are relative to the project root or absolute.
 Validate runner changes with `python3 scripts/test_h100_project.py`.
+
+## Reported H100 results: 1 GiB state
+
+The maintainer supplied this summary from an H100 cluster run. The state held
+1,073,741,824 bytes of DRSample labels. Each policy completed ten measured
+rounds; warmup rounds are excluded. The exploratory deadline was 120,000 ms.
+
+| Policy | Measured rounds | Response-time range (ms) | Correct | Accepted |
+|---|---:|---:|---:|---:|
+| GPU-resident | 10 | 13.533–14.109 | 10/10 | 10/10 |
+| Host offload | 10 | 206.108–212.771 | 10/10 | 10/10 |
+| CPU-only | 10 | 16296.584–16614.212 | 10/10 | 10/10 |
+
+The runner measures monotonic time from challenge dispatch through the complete
+response. Setup and CPU reference checks are outside that interval. Resident
+holds all labels in HBM; offload holds labels in host RAM and uses a 16 MiB
+device staging buffer; CPU-only computes from host RAM without GPU execution.
+The separate verifier retains a host reference. These are policy allocations,
+not measured or attested memory-residency totals.
+
+These reported runs show latency separation between the tested implementations.
+They do not establish a resident-byte lower bound. The deadline permits all
+three policies to finish. Optimized offload, partial residency and recomputation
+remain untested; the summary does not establish behavior across setup seeds.
+
+Provenance is incomplete: raw round records, setup seed, exact device variant,
+driver, firmware and CUDA versions, measured commit and source hashes have not
+been imported from the cluster. Preserve the reported precision; do not treat
+this summary as an independently reproduced experiment.
+
+Expected reproduction workflow (the original exact invocation is unverified):
+
+```sh
+bash scripts/h100.sh run 1g
+```
+
+The transcribed summary is stored locally in
+`results/h100-1g-user-reported/summary.json` (ignored by Git), SHA-256:
+`f0aaa232e1dd9748a2b94fe66f69922303ace82c5c3e9e1be714b665d1663fa4`.
+The command above regenerates an experiment, not identical timings or nonces.
+Import the original cluster run directory to complete the provenance record.
+
+### 10 GiB H100 run
+
+```sh
+bash scripts/h100.sh run 10g
+```
+
+The 10g profile uses 10,737,418,240 bytes (335,544,320 labels), three warmups
+and ten measured rounds for each of the existing three policies. The exploratory
+response deadline is 600,000 ms; setup and reference timeouts are 1,800 s.
+This profile has not yet been measured. It requires 10 GiB for the resident
+GPU label allocation plus the existing 2 GiB reserve and small buffers.
+Allow at least 40 GiB of available host RAM and more than 10 GiB free disk
+space for state and records. Setup and reference hashing make temporary copies.
+Each invocation retains its own 10 GiB state file in its unique results folder.
+
+CPU reference checking runs after every GPU response as well as every CPU-only
+response. Linear extrapolation from the reported 1 GiB measurements suggests
+roughly two to three hours for the full workflow; this is an estimate, not a
+hardware timing result. Request an allocation long enough for setup and all
+rounds. Partial records remain available if the scheduler ends the job.

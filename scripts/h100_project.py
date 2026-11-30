@@ -58,7 +58,7 @@ def launch(profile):
 def main():
     p=argparse.ArgumentParser();p.add_argument('command',choices=['run','summary']);p.add_argument('value');a=p.parse_args()
     if a.command=='run':
-        if a.value not in ['1m','64m','1g']:p.error('profile must be 1m, 64m or 1g')
+        if a.value not in ['1m','64m','1g','10g']:p.error('profile must be 1m, 64m, 1g or 10g')
         return launch(a.value)
     d=pathlib.Path(a.value)
     if (d/'rounds'/'config.json').exists(): d=d/'rounds'
