@@ -15,7 +15,8 @@ pub fn parents(seed:&Hash,node:usize)->Vec<usize>{
  vec![node-1,(v-r-1)as usize]
 }
 fn label(seed:&Hash,i:usize,values:&[Hash])->Hash{let mut data=Vec::with_capacity(32+8+64);data.extend_from_slice(seed);data.extend_from_slice(&(i as u64).to_le_bytes());for p in values{data.extend_from_slice(p)}tagged(42,&[&data])}
-pub fn full(seed:&Hash,n:usize)->Result<Hash,String>{if n<2{return Err("nodes must be >=2".into())}let mut labels=Vec::new();labels.try_reserve_exact(n).map_err(|e|e.to_string())?;for i in 0..n{let values:Vec<_>=parents(seed,i).iter().map(|p|labels[*p]).collect();labels.push(label(seed,i,&values))}Ok(labels[n-1])}
+pub fn state(seed:&Hash,n:usize)->Result<Vec<Hash>,String>{if n<2{return Err("nodes must be >=2".into())}let mut labels=Vec::new();labels.try_reserve_exact(n).map_err(|e|e.to_string())?;for i in 0..n{let values:Vec<_>=parents(seed,i).iter().map(|p|labels[*p]).collect();labels.push(label(seed,i,&values))}Ok(labels)}
+pub fn full(seed:&Hash,n:usize)->Result<Hash,String>{Ok(state(seed,n)?[n-1])}
 // Sequential last-use greedy: compute every node once, discard after final use.
 // Metadata is additional storage, not charged as retained labels.
 pub fn greedy(seed:&Hash,n:usize)->Result<(Hash,usize),String>{

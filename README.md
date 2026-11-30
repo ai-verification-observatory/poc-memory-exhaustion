@@ -18,6 +18,11 @@ The idea comes from SASH's concept note. If a verifier knows how much memory a d
 
 ## Status
 
+The active branch introduces an experimental H100 backend based on `doc.txt`.
+The CPU experiment below is historical and does not establish GPU behavior.
+See [H100 experiment](#h100-experiment) for commands and limitations.
+
+
 Scaffold. There is no code, no result and no chosen stack. The [open questions](#open-questions) are answered by the maintainer, in this file, before any code is written.
 
 ## Contents
@@ -101,6 +106,7 @@ Every choice of stack, hardware and scope lands here, with its reason.
 
 | Date | Decision | Why |
 |---|---|---|
+| 2026-11-30 | Rust + CUDA C++; one H100; timed fixed-state challenges | Maintainer-selected replacement for local CPU experiments. |
 | 2026-11-23 | Rust; 1 GiB host-RAM label state; full-reference verifier | Maintainer-selected local baseline before accelerator access. |
 
 ## Repository
@@ -279,3 +285,95 @@ Artifact SHA-256 hashes (regenerate with the commands above):
 - `metadata.json`: `2e396a063aa4242ffa8636bd4efb41ae682f1f779859ea77da34f6fd91bbc7ef`
 - `runs.json`: `36ea65538b8b7d2a5a54b49c603f2cec1d88aae8ef212d9261d36a4013048995`
 - `source-hashes.json`: `313c46b13753886009bf0f90af565839a252b9095a1c246f1d2c109f794f364a`
+
+## H100 experiment
+
+Rust generates a fixed DRSample state and independently checks challenge
+responses. CUDA C++ scans state on one GPU. This is an experimental full-state
+challenge, not a proof that every accepted response read the full state in HBM.
+No GPU measurements have been collected. CUDA compilation is untested here.
+
+```sh
+cargo test
+cargo build --release
+bash scripts/build_cuda.sh
+mkdir -p results
+# 1 MiB, outside the timed interval; refuses to overwrite an existing file.
+target/release/memory-poc gpu-setup 32768 0000000000000000000000000000000000000000000000000000000000000000 results/h100-state.bin
+python3 scripts/h100.py configs/h100-small.json
+```
+
+The configuration selects state size, worker paths, policies, deadlines and
+round counts. Increase nodes to 2097152 for 64 MiB or 33554432 for 1 GiB;
+update state_bytes and state/result paths accordingly. Existing result directories
+are rejected to preserve records. Setup presently duplicates label buffers in
+host memory; include that overhead when sizing large states.
+
+The state commitment is SHA-256 of raw labels in node order. For every node,
+hash `0x32 || commitment[32] || nonce[32] || index_u64_le || label[32]` and XOR
+the resulting 32-byte digests. Indices are global across chunks. Each round sends
+`round nonce_hex` and receives `round digest_hex`. READY includes state size
+and commitment. The worker's supplied commitment is checked against the CPU
+reference; the reference digest is checked bit for bit after receipt.
+
+Implemented policies: full device residency using cudaMalloc; synchronous
+16 MiB pageable-host offload chunks; and CPU-only response. Offload is a simple
+baseline, not the strongest overlapping-transfer attack. Both GPU modes retain
+an additional host state copy. Device allocation requires 2 GiB free reserve.
+Allocation telemetry reports explicit buffers, not an attested residency measure.
+
+The verifier uses monotonic dispatch-to-full-response timing with bounded reads.
+Reference checking occurs afterward and leaves gaps; no continuous occupancy
+claim is made. The initial 10 s deadline is exploratory. CUDA event intervals
+exclude challenge upload and response download; full verifier timing includes
+them. All measurements are separate from setup and reference computation.
+
+Seven CPU tests pass. A 1 MiB CPU-only two-round smoke test matched reference
+responses. The CUDA digest function passed a host-compiled hashlib comparison;
+this is not a CUDA compilation or hardware test.
+
+Still outstanding: GPU recomputation, retained-fraction sweeps, pinned double
+buffers and overlapping transfers, full hardware metadata,
+three setup-seed orchestration, hardware validation and large-state runs.
+Do not interpret the document's S-BT expression as a DRSample bound: local
+recomputation and CPU-only answering remain alternatives. No soundness theorem
+for the XOR response is claimed. The new CUDA/Rust path is an initial backend,
+not completion of the H100 experiment plan.
+
+## Project commands for H100 runs
+
+From inside the GPU allocation, after copying the updated project:
+
+```sh
+bash scripts/h100.sh run 1g
+```
+
+This builds release Rust and CUDA workers, inspects the GPU, generates a fresh
+1 GiB state file and runs resident, offload and CPU-only policies. It prints
+results as rounds complete and a summary automatically. The profile uses three
+warmups and ten measured rounds per policy, with a 120,000 ms exploratory
+deadline. CPU reference checks run between rounds, outside response timing.
+These checks can make the complete experiment take several minutes.
+
+Use `run 1m` or `run 64m` for smaller states. The corresponding profiles live
+in configs/h100-1m.json, configs/h100-64m.json and configs/h100-1g.json.
+The 1 GiB state setup temporarily holds several copies in host RAM; worker
+and reference copies also require host RAM. Leave several GiB of host headroom.
+
+Every invocation creates a unique directory under results and refuses to
+replace prior records. Reprint its summary with:
+
+```sh
+bash scripts/h100.sh summary results/h100-1g-RUN_ID
+```
+
+The actual directory is printed at startup and completion. Summaries exclude
+warmups, report sample counts and latency ranges, and mark partial runs as
+incomplete. Setup and worker failures retain outputs and return nonzero status.
+Partial round records remain available. A loose exploratory deadline is not a
+residency guarantee; stronger offload and recomputation remain outstanding.
+
+CUDA is taken from PATH or /usr/local/cuda/bin/nvcc. Rust, Python 3.11 or newer,
+and an available H100 are required. Commands resolve project paths from the
+script location; summary paths are relative to the project root or absolute.
+Validate runner changes with `python3 scripts/test_h100_project.py`.
