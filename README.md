@@ -107,6 +107,7 @@ Every choice of stack, hardware and scope lands here, with its reason.
 
 | Date | Decision | Why |
 |---|---|---|
+| 2026-12-01 | Qwen2.5-32B-Instruct BF16; vLLM deterministic offline; 200 synthetic prompts | Maintainer-selected inference comparison alongside DRSample challenges. |
 | 2026-11-30 | Rust + CUDA C++; one H100; timed fixed-state challenges | Maintainer-selected replacement for local CPU experiments. |
 | 2026-11-23 | Rust; 1 GiB host-RAM label state; full-reference verifier | Maintainer-selected local baseline before accelerator access. |
 
@@ -340,3 +341,75 @@ experiment targets one H100; do not infer the completed run's exact device
 variant or software versions from earlier allocations. The workflow command
 above is known, but its exact invocation and build are not independently
 verified here.
+
+## Qwen inference comparison
+
+This experimental integration defaults to Qwen2.5-7B-Instruct BF16 inference with
+and without 1 GiB resident DRSample challenges on one H100. It has not yet been
+validated with vLLM or on GPU hardware. CPU utility tests do not establish
+inference correctness or performance.
+
+```sh
+bash scripts/qwen.sh install
+bash scripts/qwen.sh prepare
+bash scripts/qwen.sh compare
+bash scripts/qwen.sh summary RESULTS_DIRECTORY
+```
+
+Install uses Python 3 (Python 3.11 or 3.12) and downloads vLLM 0.10.1 into an isolated ignored
+virtual environment. Prepare downloads the model once and records its immutable
+snapshot revision. Weights remain outside Git. Run inside a sufficiently sized
+GPU allocation, with nvcc on PATH and ample host memory and model-cache storage.
+The model alone contains tens of GiB of weights. The runner checks device memory
+against the configured inference budget, challenge state and 2 GiB reserve.
+
+The corpus contains 200 synthetic prompts, 40 per category: arithmetic,
+reasoning, code, summarization and extraction. No personal data is used.
+Each response has a 128-token cap and may stop early. Prompts are rendered
+with the checkpoint's chat template and rejected above 1,024 input tokens.
+Outputs are compared as token IDs, lengths and stop reasons; no float-tensor
+bit-exactness claim is made.
+
+Offline vLLM disables V1 multiprocessing for deterministic scheduling. Runs
+use greedy decoding, seed zero, BF16, eager execution, no prefix caching,
+one GPU, 2,048 maximum context, eight maximum sequences, 2,048 batched tokens
+and GPU-memory utilization 0.80. Two fresh baseline processes must agree before
+one challenged run is compared. Every process warms up on four separate prompts.
+Reproducibility is restricted to identical hardware, software and checkpoint.
+
+During the challenged run, a separate process issues fresh nonces at 1 Hz with
+at most one outstanding response. Missed slots are counted without catch-up
+bursts. Reference checks run after inference timing ends; all responses must
+validate and at least one must overlap inference. The 10 s worker timeout is
+not a justified residency deadline. The comparison reports throughput, elapsed
+ratios, exact output matches, challenge latency and missed slots. Partial runs
+are failures and cannot establish preservation of all 200 outputs.
+
+Model loading, warmup, DRSample setup and reference checks are outside the
+monotonic generation interval. Model revision, dependency versions, corpus and
+input-token hashes, device inspection, output tokens and diagnostics are saved
+per run. State weights and KV are not covered by the DRSample challenge: the
+state is independent filler. This experiment measures inference interference
+and output preservation, not inference authenticity or hidden-training slowdown.
+
+Current limitations: hardware validation and expanded worker-failure/scheduling
+tests remain outstanding. Settings exposed in configs/qwen.json cover generation
+seed/cap, challenge state size, interval and timeout; engine allocation settings
+are fixed by this version. No inference overhead numbers have been measured.
+
+The inference checkpoint is selected by `model` in configs/qwen.json. The
+current default is Qwen/Qwen2.5-7B-Instruct to reduce download storage; 32B
+remains selectable. Prepare downloads the configured checkpoint and stores
+separate revision manifests for each model. Both comparison modes use the same
+snapshot. Changing the model changes the benchmark; do not compare throughput
+as if runs used identical workloads. A partial 32B cache is not deleted by this
+change and may still exhaust the storage quota. Model size changes weight
+storage, not the fixed vLLM 0.80 GPU-memory utilization setting.
+
+The inference environment pins Transformers 4.55.2 alongside vLLM 0.10.1.
+Newer Transformers versions can remove tokenizer attributes expected by this
+vLLM release. After updating the project, repair an existing environment with
+`.venv-qwen/bin/python -m pip install -r scripts/requirements-qwen.txt` and
+check dependency consistency with `.venv-qwen/bin/python -m pip check`.
+The installer uses python3 by default; set QWEN_PYTHON to select another
+interpreter. Use Python 3.11 or 3.12 for the pinned inference stack.

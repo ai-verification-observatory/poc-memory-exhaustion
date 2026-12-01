@@ -1,0 +1,9 @@
+{
+  "model": "Qwen/Qwen2.5-7B-Instruct",
+  "corpus": "workloads/qwen200.json",
+  "state_bytes": 1073741824,
+  "challenge_interval_s": 1,
+  "challenge_timeout_s": 10,
+  "max_tokens": 128,
+  "seed": 0
+}

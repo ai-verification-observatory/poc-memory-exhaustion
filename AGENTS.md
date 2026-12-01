@@ -35,6 +35,7 @@ Build: `cargo build --release`. Test: `cargo test`. Small run: `cargo run --rele
 | `src/` | Rust baseline protocol and recomputation attack |
 | `configs/` | small and 1 GiB experiment parameters |
 | `scripts/` | process-memory and H100 experiment runners |
+| `workloads/` | fixed synthetic inference prompt corpus |
 | `cuda/` | experimental H100 challenge worker and SHA-256 implementation |
 
 Add a row for each top-level folder you create.
@@ -46,3 +47,5 @@ Plain, dense, active voice, short sentences. Numbers carry units and conditions.
 H100 build: `bash scripts/build_cuda.sh`. Runner: `python3 scripts/h100.py configs/h100-small.json`. Requires real CUDA hardware for GPU measurements.
 
 Packaged H100 run: `bash scripts/h100.sh run 1g`. Summary: `bash scripts/h100.sh summary RESULTS_DIRECTORY`. Runner tests: `python3 scripts/test_h100_project.py`.
+
+Qwen environment: `bash scripts/qwen.sh install`. Download: `bash scripts/qwen.sh prepare`. Compare: `bash scripts/qwen.sh compare`. Tests: `python3 scripts/test_qwen.py`.

@@ -1,0 +1,1002 @@
+[
+  {
+    "id": "arithmetic-00",
+    "category": "arithmetic",
+    "prompt": "Compute (13 * 17) + (3 * 9). Show the calculation."
+  },
+  {
+    "id": "arithmetic-01",
+    "category": "arithmetic",
+    "prompt": "Compute (14 * 17) + (4 * 9). Show the calculation."
+  },
+  {
+    "id": "arithmetic-02",
+    "category": "arithmetic",
+    "prompt": "Compute (15 * 17) + (5 * 9). Show the calculation."
+  },
+  {
+    "id": "arithmetic-03",
+    "category": "arithmetic",
+    "prompt": "Compute (16 * 17) + (6 * 9). Show the calculation."
+  },
+  {
+    "id": "arithmetic-04",
+    "category": "arithmetic",
+    "prompt": "Compute (17 * 17) + (7 * 9). Show the calculation."
+  },
+  {
+    "id": "arithmetic-05",
+    "category": "arithmetic",
+    "prompt": "Compute (18 * 17) + (8 * 9). Show the calculation."
+  },
+  {
+    "id": "arithmetic-06",
+    "category": "arithmetic",
+    "prompt": "Compute (19 * 17) + (9 * 9). Show the calculation."
+  },
+  {
+    "id": "arithmetic-07",
+    "category": "arithmetic",
+    "prompt": "Compute (20 * 17) + (10 * 9). Show the calculation."
+  },
+  {
+    "id": "arithmetic-08",
+    "category": "arithmetic",
+    "prompt": "Compute (21 * 17) + (11 * 9). Show the calculation."
+  },
+  {
+    "id": "arithmetic-09",
+    "category": "arithmetic",
+    "prompt": "Compute (22 * 17) + (12 * 9). Show the calculation."
+  },
+  {
+    "id": "arithmetic-10",
+    "category": "arithmetic",
+    "prompt": "Compute (23 * 17) + (13 * 9). Show the calculation."
+  },
+  {
+    "id": "arithmetic-11",
+    "category": "arithmetic",
+    "prompt": "Compute (24 * 17) + (14 * 9). Show the calculation."
+  },
+  {
+    "id": "arithmetic-12",
+    "category": "arithmetic",
+    "prompt": "Compute (25 * 17) + (15 * 9). Show the calculation."
+  },
+  {
+    "id": "arithmetic-13",
+    "category": "arithmetic",
+    "prompt": "Compute (26 * 17) + (16 * 9). Show the calculation."
+  },
+  {
+    "id": "arithmetic-14",
+    "category": "arithmetic",
+    "prompt": "Compute (27 * 17) + (17 * 9). Show the calculation."
+  },
+  {
+    "id": "arithmetic-15",
+    "category": "arithmetic",
+    "prompt": "Compute (28 * 17) + (18 * 9). Show the calculation."
+  },
+  {
+    "id": "arithmetic-16",
+    "category": "arithmetic",
+    "prompt": "Compute (29 * 17) + (19 * 9). Show the calculation."
+  },
+  {
+    "id": "arithmetic-17",
+    "category": "arithmetic",
+    "prompt": "Compute (30 * 17) + (20 * 9). Show the calculation."
+  },
+  {
+    "id": "arithmetic-18",
+    "category": "arithmetic",
+    "prompt": "Compute (31 * 17) + (21 * 9). Show the calculation."
+  },
+  {
+    "id": "arithmetic-19",
+    "category": "arithmetic",
+    "prompt": "Compute (32 * 17) + (22 * 9). Show the calculation."
+  },
+  {
+    "id": "arithmetic-20",
+    "category": "arithmetic",
+    "prompt": "Compute (33 * 17) + (23 * 9). Show the calculation."
+  },
+  {
+    "id": "arithmetic-21",
+    "category": "arithmetic",
+    "prompt": "Compute (34 * 17) + (24 * 9). Show the calculation."
+  },
+  {
+    "id": "arithmetic-22",
+    "category": "arithmetic",
+    "prompt": "Compute (35 * 17) + (25 * 9). Show the calculation."
+  },
+  {
+    "id": "arithmetic-23",
+    "category": "arithmetic",
+    "prompt": "Compute (36 * 17) + (26 * 9). Show the calculation."
+  },
+  {
+    "id": "arithmetic-24",
+    "category": "arithmetic",
+    "prompt": "Compute (37 * 17) + (27 * 9). Show the calculation."
+  },
+  {
+    "id": "arithmetic-25",
+    "category": "arithmetic",
+    "prompt": "Compute (38 * 17) + (28 * 9). Show the calculation."
+  },
+  {
+    "id": "arithmetic-26",
+    "category": "arithmetic",
+    "prompt": "Compute (39 * 17) + (29 * 9). Show the calculation."
+  },
+  {
+    "id": "arithmetic-27",
+    "category": "arithmetic",
+    "prompt": "Compute (40 * 17) + (30 * 9). Show the calculation."
+  },
+  {
+    "id": "arithmetic-28",
+    "category": "arithmetic",
+    "prompt": "Compute (41 * 17) + (31 * 9). Show the calculation."
+  },
+  {
+    "id": "arithmetic-29",
+    "category": "arithmetic",
+    "prompt": "Compute (42 * 17) + (32 * 9). Show the calculation."
+  },
+  {
+    "id": "arithmetic-30",
+    "category": "arithmetic",
+    "prompt": "Compute (43 * 17) + (33 * 9). Show the calculation."
+  },
+  {
+    "id": "arithmetic-31",
+    "category": "arithmetic",
+    "prompt": "Compute (44 * 17) + (34 * 9). Show the calculation."
+  },
+  {
+    "id": "arithmetic-32",
+    "category": "arithmetic",
+    "prompt": "Compute (45 * 17) + (35 * 9). Show the calculation."
+  },
+  {
+    "id": "arithmetic-33",
+    "category": "arithmetic",
+    "prompt": "Compute (46 * 17) + (36 * 9). Show the calculation."
+  },
+  {
+    "id": "arithmetic-34",
+    "category": "arithmetic",
+    "prompt": "Compute (47 * 17) + (37 * 9). Show the calculation."
+  },
+  {
+    "id": "arithmetic-35",
+    "category": "arithmetic",
+    "prompt": "Compute (48 * 17) + (38 * 9). Show the calculation."
+  },
+  {
+    "id": "arithmetic-36",
+    "category": "arithmetic",
+    "prompt": "Compute (49 * 17) + (39 * 9). Show the calculation."
+  },
+  {
+    "id": "arithmetic-37",
+    "category": "arithmetic",
+    "prompt": "Compute (50 * 17) + (40 * 9). Show the calculation."
+  },
+  {
+    "id": "arithmetic-38",
+    "category": "arithmetic",
+    "prompt": "Compute (51 * 17) + (41 * 9). Show the calculation."
+  },
+  {
+    "id": "arithmetic-39",
+    "category": "arithmetic",
+    "prompt": "Compute (52 * 17) + (42 * 9). Show the calculation."
+  },
+  {
+    "id": "reasoning-00",
+    "category": "reasoning",
+    "prompt": "A fictional warehouse has 4 boxes holding 6 items each. It ships 7 items and receives 12. Explain how many remain."
+  },
+  {
+    "id": "reasoning-01",
+    "category": "reasoning",
+    "prompt": "A fictional warehouse has 5 boxes holding 6 items each. It ships 7 items and receives 12. Explain how many remain."
+  },
+  {
+    "id": "reasoning-02",
+    "category": "reasoning",
+    "prompt": "A fictional warehouse has 6 boxes holding 6 items each. It ships 7 items and receives 12. Explain how many remain."
+  },
+  {
+    "id": "reasoning-03",
+    "category": "reasoning",
+    "prompt": "A fictional warehouse has 7 boxes holding 6 items each. It ships 7 items and receives 12. Explain how many remain."
+  },
+  {
+    "id": "reasoning-04",
+    "category": "reasoning",
+    "prompt": "A fictional warehouse has 8 boxes holding 6 items each. It ships 7 items and receives 12. Explain how many remain."
+  },
+  {
+    "id": "reasoning-05",
+    "category": "reasoning",
+    "prompt": "A fictional warehouse has 9 boxes holding 6 items each. It ships 7 items and receives 12. Explain how many remain."
+  },
+  {
+    "id": "reasoning-06",
+    "category": "reasoning",
+    "prompt": "A fictional warehouse has 10 boxes holding 6 items each. It ships 7 items and receives 12. Explain how many remain."
+  },
+  {
+    "id": "reasoning-07",
+    "category": "reasoning",
+    "prompt": "A fictional warehouse has 11 boxes holding 6 items each. It ships 7 items and receives 12. Explain how many remain."
+  },
+  {
+    "id": "reasoning-08",
+    "category": "reasoning",
+    "prompt": "A fictional warehouse has 12 boxes holding 6 items each. It ships 7 items and receives 12. Explain how many remain."
+  },
+  {
+    "id": "reasoning-09",
+    "category": "reasoning",
+    "prompt": "A fictional warehouse has 13 boxes holding 6 items each. It ships 7 items and receives 12. Explain how many remain."
+  },
+  {
+    "id": "reasoning-10",
+    "category": "reasoning",
+    "prompt": "A fictional warehouse has 14 boxes holding 6 items each. It ships 7 items and receives 12. Explain how many remain."
+  },
+  {
+    "id": "reasoning-11",
+    "category": "reasoning",
+    "prompt": "A fictional warehouse has 15 boxes holding 6 items each. It ships 7 items and receives 12. Explain how many remain."
+  },
+  {
+    "id": "reasoning-12",
+    "category": "reasoning",
+    "prompt": "A fictional warehouse has 16 boxes holding 6 items each. It ships 7 items and receives 12. Explain how many remain."
+  },
+  {
+    "id": "reasoning-13",
+    "category": "reasoning",
+    "prompt": "A fictional warehouse has 17 boxes holding 6 items each. It ships 7 items and receives 12. Explain how many remain."
+  },
+  {
+    "id": "reasoning-14",
+    "category": "reasoning",
+    "prompt": "A fictional warehouse has 18 boxes holding 6 items each. It ships 7 items and receives 12. Explain how many remain."
+  },
+  {
+    "id": "reasoning-15",
+    "category": "reasoning",
+    "prompt": "A fictional warehouse has 19 boxes holding 6 items each. It ships 7 items and receives 12. Explain how many remain."
+  },
+  {
+    "id": "reasoning-16",
+    "category": "reasoning",
+    "prompt": "A fictional warehouse has 20 boxes holding 6 items each. It ships 7 items and receives 12. Explain how many remain."
+  },
+  {
+    "id": "reasoning-17",
+    "category": "reasoning",
+    "prompt": "A fictional warehouse has 21 boxes holding 6 items each. It ships 7 items and receives 12. Explain how many remain."
+  },
+  {
+    "id": "reasoning-18",
+    "category": "reasoning",
+    "prompt": "A fictional warehouse has 22 boxes holding 6 items each. It ships 7 items and receives 12. Explain how many remain."
+  },
+  {
+    "id": "reasoning-19",
+    "category": "reasoning",
+    "prompt": "A fictional warehouse has 23 boxes holding 6 items each. It ships 7 items and receives 12. Explain how many remain."
+  },
+  {
+    "id": "reasoning-20",
+    "category": "reasoning",
+    "prompt": "A fictional warehouse has 24 boxes holding 6 items each. It ships 7 items and receives 12. Explain how many remain."
+  },
+  {
+    "id": "reasoning-21",
+    "category": "reasoning",
+    "prompt": "A fictional warehouse has 25 boxes holding 6 items each. It ships 7 items and receives 12. Explain how many remain."
+  },
+  {
+    "id": "reasoning-22",
+    "category": "reasoning",
+    "prompt": "A fictional warehouse has 26 boxes holding 6 items each. It ships 7 items and receives 12. Explain how many remain."
+  },
+  {
+    "id": "reasoning-23",
+    "category": "reasoning",
+    "prompt": "A fictional warehouse has 27 boxes holding 6 items each. It ships 7 items and receives 12. Explain how many remain."
+  },
+  {
+    "id": "reasoning-24",
+    "category": "reasoning",
+    "prompt": "A fictional warehouse has 28 boxes holding 6 items each. It ships 7 items and receives 12. Explain how many remain."
+  },
+  {
+    "id": "reasoning-25",
+    "category": "reasoning",
+    "prompt": "A fictional warehouse has 29 boxes holding 6 items each. It ships 7 items and receives 12. Explain how many remain."
+  },
+  {
+    "id": "reasoning-26",
+    "category": "reasoning",
+    "prompt": "A fictional warehouse has 30 boxes holding 6 items each. It ships 7 items and receives 12. Explain how many remain."
+  },
+  {
+    "id": "reasoning-27",
+    "category": "reasoning",
+    "prompt": "A fictional warehouse has 31 boxes holding 6 items each. It ships 7 items and receives 12. Explain how many remain."
+  },
+  {
+    "id": "reasoning-28",
+    "category": "reasoning",
+    "prompt": "A fictional warehouse has 32 boxes holding 6 items each. It ships 7 items and receives 12. Explain how many remain."
+  },
+  {
+    "id": "reasoning-29",
+    "category": "reasoning",
+    "prompt": "A fictional warehouse has 33 boxes holding 6 items each. It ships 7 items and receives 12. Explain how many remain."
+  },
+  {
+    "id": "reasoning-30",
+    "category": "reasoning",
+    "prompt": "A fictional warehouse has 34 boxes holding 6 items each. It ships 7 items and receives 12. Explain how many remain."
+  },
+  {
+    "id": "reasoning-31",
+    "category": "reasoning",
+    "prompt": "A fictional warehouse has 35 boxes holding 6 items each. It ships 7 items and receives 12. Explain how many remain."
+  },
+  {
+    "id": "reasoning-32",
+    "category": "reasoning",
+    "prompt": "A fictional warehouse has 36 boxes holding 6 items each. It ships 7 items and receives 12. Explain how many remain."
+  },
+  {
+    "id": "reasoning-33",
+    "category": "reasoning",
+    "prompt": "A fictional warehouse has 37 boxes holding 6 items each. It ships 7 items and receives 12. Explain how many remain."
+  },
+  {
+    "id": "reasoning-34",
+    "category": "reasoning",
+    "prompt": "A fictional warehouse has 38 boxes holding 6 items each. It ships 7 items and receives 12. Explain how many remain."
+  },
+  {
+    "id": "reasoning-35",
+    "category": "reasoning",
+    "prompt": "A fictional warehouse has 39 boxes holding 6 items each. It ships 7 items and receives 12. Explain how many remain."
+  },
+  {
+    "id": "reasoning-36",
+    "category": "reasoning",
+    "prompt": "A fictional warehouse has 40 boxes holding 6 items each. It ships 7 items and receives 12. Explain how many remain."
+  },
+  {
+    "id": "reasoning-37",
+    "category": "reasoning",
+    "prompt": "A fictional warehouse has 41 boxes holding 6 items each. It ships 7 items and receives 12. Explain how many remain."
+  },
+  {
+    "id": "reasoning-38",
+    "category": "reasoning",
+    "prompt": "A fictional warehouse has 42 boxes holding 6 items each. It ships 7 items and receives 12. Explain how many remain."
+  },
+  {
+    "id": "reasoning-39",
+    "category": "reasoning",
+    "prompt": "A fictional warehouse has 43 boxes holding 6 items each. It ships 7 items and receives 12. Explain how many remain."
+  },
+  {
+    "id": "code-00",
+    "category": "code",
+    "prompt": "Write a Python function that returns all multiples of 2 below a positive integer limit. Include an example."
+  },
+  {
+    "id": "code-01",
+    "category": "code",
+    "prompt": "Write a Python function that returns all multiples of 3 below a positive integer limit. Include an example."
+  },
+  {
+    "id": "code-02",
+    "category": "code",
+    "prompt": "Write a Python function that returns all multiples of 4 below a positive integer limit. Include an example."
+  },
+  {
+    "id": "code-03",
+    "category": "code",
+    "prompt": "Write a Python function that returns all multiples of 5 below a positive integer limit. Include an example."
+  },
+  {
+    "id": "code-04",
+    "category": "code",
+    "prompt": "Write a Python function that returns all multiples of 6 below a positive integer limit. Include an example."
+  },
+  {
+    "id": "code-05",
+    "category": "code",
+    "prompt": "Write a Python function that returns all multiples of 7 below a positive integer limit. Include an example."
+  },
+  {
+    "id": "code-06",
+    "category": "code",
+    "prompt": "Write a Python function that returns all multiples of 8 below a positive integer limit. Include an example."
+  },
+  {
+    "id": "code-07",
+    "category": "code",
+    "prompt": "Write a Python function that returns all multiples of 9 below a positive integer limit. Include an example."
+  },
+  {
+    "id": "code-08",
+    "category": "code",
+    "prompt": "Write a Python function that returns all multiples of 10 below a positive integer limit. Include an example."
+  },
+  {
+    "id": "code-09",
+    "category": "code",
+    "prompt": "Write a Python function that returns all multiples of 11 below a positive integer limit. Include an example."
+  },
+  {
+    "id": "code-10",
+    "category": "code",
+    "prompt": "Write a Python function that returns all multiples of 12 below a positive integer limit. Include an example."
+  },
+  {
+    "id": "code-11",
+    "category": "code",
+    "prompt": "Write a Python function that returns all multiples of 13 below a positive integer limit. Include an example."
+  },
+  {
+    "id": "code-12",
+    "category": "code",
+    "prompt": "Write a Python function that returns all multiples of 14 below a positive integer limit. Include an example."
+  },
+  {
+    "id": "code-13",
+    "category": "code",
+    "prompt": "Write a Python function that returns all multiples of 15 below a positive integer limit. Include an example."
+  },
+  {
+    "id": "code-14",
+    "category": "code",
+    "prompt": "Write a Python function that returns all multiples of 16 below a positive integer limit. Include an example."
+  },
+  {
+    "id": "code-15",
+    "category": "code",
+    "prompt": "Write a Python function that returns all multiples of 17 below a positive integer limit. Include an example."
+  },
+  {
+    "id": "code-16",
+    "category": "code",
+    "prompt": "Write a Python function that returns all multiples of 18 below a positive integer limit. Include an example."
+  },
+  {
+    "id": "code-17",
+    "category": "code",
+    "prompt": "Write a Python function that returns all multiples of 19 below a positive integer limit. Include an example."
+  },
+  {
+    "id": "code-18",
+    "category": "code",
+    "prompt": "Write a Python function that returns all multiples of 20 below a positive integer limit. Include an example."
+  },
+  {
+    "id": "code-19",
+    "category": "code",
+    "prompt": "Write a Python function that returns all multiples of 21 below a positive integer limit. Include an example."
+  },
+  {
+    "id": "code-20",
+    "category": "code",
+    "prompt": "Write a Python function that returns all multiples of 22 below a positive integer limit. Include an example."
+  },
+  {
+    "id": "code-21",
+    "category": "code",
+    "prompt": "Write a Python function that returns all multiples of 23 below a positive integer limit. Include an example."
+  },
+  {
+    "id": "code-22",
+    "category": "code",
+    "prompt": "Write a Python function that returns all multiples of 24 below a positive integer limit. Include an example."
+  },
+  {
+    "id": "code-23",
+    "category": "code",
+    "prompt": "Write a Python function that returns all multiples of 25 below a positive integer limit. Include an example."
+  },
+  {
+    "id": "code-24",
+    "category": "code",
+    "prompt": "Write a Python function that returns all multiples of 26 below a positive integer limit. Include an example."
+  },
+  {
+    "id": "code-25",
+    "category": "code",
+    "prompt": "Write a Python function that returns all multiples of 27 below a positive integer limit. Include an example."
+  },
+  {
+    "id": "code-26",
+    "category": "code",
+    "prompt": "Write a Python function that returns all multiples of 28 below a positive integer limit. Include an example."
+  },
+  {
+    "id": "code-27",
+    "category": "code",
+    "prompt": "Write a Python function that returns all multiples of 29 below a positive integer limit. Include an example."
+  },
+  {
+    "id": "code-28",
+    "category": "code",
+    "prompt": "Write a Python function that returns all multiples of 30 below a positive integer limit. Include an example."
+  },
+  {
+    "id": "code-29",
+    "category": "code",
+    "prompt": "Write a Python function that returns all multiples of 31 below a positive integer limit. Include an example."
+  },
+  {
+    "id": "code-30",
+    "category": "code",
+    "prompt": "Write a Python function that returns all multiples of 32 below a positive integer limit. Include an example."
+  },
+  {
+    "id": "code-31",
+    "category": "code",
+    "prompt": "Write a Python function that returns all multiples of 33 below a positive integer limit. Include an example."
+  },
+  {
+    "id": "code-32",
+    "category": "code",
+    "prompt": "Write a Python function that returns all multiples of 34 below a positive integer limit. Include an example."
+  },
+  {
+    "id": "code-33",
+    "category": "code",
+    "prompt": "Write a Python function that returns all multiples of 35 below a positive integer limit. Include an example."
+  },
+  {
+    "id": "code-34",
+    "category": "code",
+    "prompt": "Write a Python function that returns all multiples of 36 below a positive integer limit. Include an example."
+  },
+  {
+    "id": "code-35",
+    "category": "code",
+    "prompt": "Write a Python function that returns all multiples of 37 below a positive integer limit. Include an example."
+  },
+  {
+    "id": "code-36",
+    "category": "code",
+    "prompt": "Write a Python function that returns all multiples of 38 below a positive integer limit. Include an example."
+  },
+  {
+    "id": "code-37",
+    "category": "code",
+    "prompt": "Write a Python function that returns all multiples of 39 below a positive integer limit. Include an example."
+  },
+  {
+    "id": "code-38",
+    "category": "code",
+    "prompt": "Write a Python function that returns all multiples of 40 below a positive integer limit. Include an example."
+  },
+  {
+    "id": "code-39",
+    "category": "code",
+    "prompt": "Write a Python function that returns all multiples of 41 below a positive integer limit. Include an example."
+  },
+  {
+    "id": "summarization-00",
+    "category": "summarization",
+    "prompt": "Summarize in two sentences: Trial 1 tested an invented water filter. It ran for 14 days. The team replaced one valve on day 6. Flow improved afterward. A longer trial is planned."
+  },
+  {
+    "id": "summarization-01",
+    "category": "summarization",
+    "prompt": "Summarize in two sentences: Trial 2 tested an invented water filter. It ran for 14 days. The team replaced one valve on day 6. Flow improved afterward. A longer trial is planned."
+  },
+  {
+    "id": "summarization-02",
+    "category": "summarization",
+    "prompt": "Summarize in two sentences: Trial 3 tested an invented water filter. It ran for 14 days. The team replaced one valve on day 6. Flow improved afterward. A longer trial is planned."
+  },
+  {
+    "id": "summarization-03",
+    "category": "summarization",
+    "prompt": "Summarize in two sentences: Trial 4 tested an invented water filter. It ran for 14 days. The team replaced one valve on day 6. Flow improved afterward. A longer trial is planned."
+  },
+  {
+    "id": "summarization-04",
+    "category": "summarization",
+    "prompt": "Summarize in two sentences: Trial 5 tested an invented water filter. It ran for 14 days. The team replaced one valve on day 6. Flow improved afterward. A longer trial is planned."
+  },
+  {
+    "id": "summarization-05",
+    "category": "summarization",
+    "prompt": "Summarize in two sentences: Trial 6 tested an invented water filter. It ran for 14 days. The team replaced one valve on day 6. Flow improved afterward. A longer trial is planned."
+  },
+  {
+    "id": "summarization-06",
+    "category": "summarization",
+    "prompt": "Summarize in two sentences: Trial 7 tested an invented water filter. It ran for 14 days. The team replaced one valve on day 6. Flow improved afterward. A longer trial is planned."
+  },
+  {
+    "id": "summarization-07",
+    "category": "summarization",
+    "prompt": "Summarize in two sentences: Trial 8 tested an invented water filter. It ran for 14 days. The team replaced one valve on day 6. Flow improved afterward. A longer trial is planned."
+  },
+  {
+    "id": "summarization-08",
+    "category": "summarization",
+    "prompt": "Summarize in two sentences: Trial 9 tested an invented water filter. It ran for 14 days. The team replaced one valve on day 6. Flow improved afterward. A longer trial is planned."
+  },
+  {
+    "id": "summarization-09",
+    "category": "summarization",
+    "prompt": "Summarize in two sentences: Trial 10 tested an invented water filter. It ran for 14 days. The team replaced one valve on day 6. Flow improved afterward. A longer trial is planned."
+  },
+  {
+    "id": "summarization-10",
+    "category": "summarization",
+    "prompt": "Summarize in two sentences: Trial 11 tested an invented water filter. It ran for 14 days. The team replaced one valve on day 6. Flow improved afterward. A longer trial is planned."
+  },
+  {
+    "id": "summarization-11",
+    "category": "summarization",
+    "prompt": "Summarize in two sentences: Trial 12 tested an invented water filter. It ran for 14 days. The team replaced one valve on day 6. Flow improved afterward. A longer trial is planned."
+  },
+  {
+    "id": "summarization-12",
+    "category": "summarization",
+    "prompt": "Summarize in two sentences: Trial 13 tested an invented water filter. It ran for 14 days. The team replaced one valve on day 6. Flow improved afterward. A longer trial is planned."
+  },
+  {
+    "id": "summarization-13",
+    "category": "summarization",
+    "prompt": "Summarize in two sentences: Trial 14 tested an invented water filter. It ran for 14 days. The team replaced one valve on day 6. Flow improved afterward. A longer trial is planned."
+  },
+  {
+    "id": "summarization-14",
+    "category": "summarization",
+    "prompt": "Summarize in two sentences: Trial 15 tested an invented water filter. It ran for 14 days. The team replaced one valve on day 6. Flow improved afterward. A longer trial is planned."
+  },
+  {
+    "id": "summarization-15",
+    "category": "summarization",
+    "prompt": "Summarize in two sentences: Trial 16 tested an invented water filter. It ran for 14 days. The team replaced one valve on day 6. Flow improved afterward. A longer trial is planned."
+  },
+  {
+    "id": "summarization-16",
+    "category": "summarization",
+    "prompt": "Summarize in two sentences: Trial 17 tested an invented water filter. It ran for 14 days. The team replaced one valve on day 6. Flow improved afterward. A longer trial is planned."
+  },
+  {
+    "id": "summarization-17",
+    "category": "summarization",
+    "prompt": "Summarize in two sentences: Trial 18 tested an invented water filter. It ran for 14 days. The team replaced one valve on day 6. Flow improved afterward. A longer trial is planned."
+  },
+  {
+    "id": "summarization-18",
+    "category": "summarization",
+    "prompt": "Summarize in two sentences: Trial 19 tested an invented water filter. It ran for 14 days. The team replaced one valve on day 6. Flow improved afterward. A longer trial is planned."
+  },
+  {
+    "id": "summarization-19",
+    "category": "summarization",
+    "prompt": "Summarize in two sentences: Trial 20 tested an invented water filter. It ran for 14 days. The team replaced one valve on day 6. Flow improved afterward. A longer trial is planned."
+  },
+  {
+    "id": "summarization-20",
+    "category": "summarization",
+    "prompt": "Summarize in two sentences: Trial 21 tested an invented water filter. It ran for 14 days. The team replaced one valve on day 6. Flow improved afterward. A longer trial is planned."
+  },
+  {
+    "id": "summarization-21",
+    "category": "summarization",
+    "prompt": "Summarize in two sentences: Trial 22 tested an invented water filter. It ran for 14 days. The team replaced one valve on day 6. Flow improved afterward. A longer trial is planned."
+  },
+  {
+    "id": "summarization-22",
+    "category": "summarization",
+    "prompt": "Summarize in two sentences: Trial 23 tested an invented water filter. It ran for 14 days. The team replaced one valve on day 6. Flow improved afterward. A longer trial is planned."
+  },
+  {
+    "id": "summarization-23",
+    "category": "summarization",
+    "prompt": "Summarize in two sentences: Trial 24 tested an invented water filter. It ran for 14 days. The team replaced one valve on day 6. Flow improved afterward. A longer trial is planned."
+  },
+  {
+    "id": "summarization-24",
+    "category": "summarization",
+    "prompt": "Summarize in two sentences: Trial 25 tested an invented water filter. It ran for 14 days. The team replaced one valve on day 6. Flow improved afterward. A longer trial is planned."
+  },
+  {
+    "id": "summarization-25",
+    "category": "summarization",
+    "prompt": "Summarize in two sentences: Trial 26 tested an invented water filter. It ran for 14 days. The team replaced one valve on day 6. Flow improved afterward. A longer trial is planned."
+  },
+  {
+    "id": "summarization-26",
+    "category": "summarization",
+    "prompt": "Summarize in two sentences: Trial 27 tested an invented water filter. It ran for 14 days. The team replaced one valve on day 6. Flow improved afterward. A longer trial is planned."
+  },
+  {
+    "id": "summarization-27",
+    "category": "summarization",
+    "prompt": "Summarize in two sentences: Trial 28 tested an invented water filter. It ran for 14 days. The team replaced one valve on day 6. Flow improved afterward. A longer trial is planned."
+  },
+  {
+    "id": "summarization-28",
+    "category": "summarization",
+    "prompt": "Summarize in two sentences: Trial 29 tested an invented water filter. It ran for 14 days. The team replaced one valve on day 6. Flow improved afterward. A longer trial is planned."
+  },
+  {
+    "id": "summarization-29",
+    "category": "summarization",
+    "prompt": "Summarize in two sentences: Trial 30 tested an invented water filter. It ran for 14 days. The team replaced one valve on day 6. Flow improved afterward. A longer trial is planned."
+  },
+  {
+    "id": "summarization-30",
+    "category": "summarization",
+    "prompt": "Summarize in two sentences: Trial 31 tested an invented water filter. It ran for 14 days. The team replaced one valve on day 6. Flow improved afterward. A longer trial is planned."
+  },
+  {
+    "id": "summarization-31",
+    "category": "summarization",
+    "prompt": "Summarize in two sentences: Trial 32 tested an invented water filter. It ran for 14 days. The team replaced one valve on day 6. Flow improved afterward. A longer trial is planned."
+  },
+  {
+    "id": "summarization-32",
+    "category": "summarization",
+    "prompt": "Summarize in two sentences: Trial 33 tested an invented water filter. It ran for 14 days. The team replaced one valve on day 6. Flow improved afterward. A longer trial is planned."
+  },
+  {
+    "id": "summarization-33",
+    "category": "summarization",
+    "prompt": "Summarize in two sentences: Trial 34 tested an invented water filter. It ran for 14 days. The team replaced one valve on day 6. Flow improved afterward. A longer trial is planned."
+  },
+  {
+    "id": "summarization-34",
+    "category": "summarization",
+    "prompt": "Summarize in two sentences: Trial 35 tested an invented water filter. It ran for 14 days. The team replaced one valve on day 6. Flow improved afterward. A longer trial is planned."
+  },
+  {
+    "id": "summarization-35",
+    "category": "summarization",
+    "prompt": "Summarize in two sentences: Trial 36 tested an invented water filter. It ran for 14 days. The team replaced one valve on day 6. Flow improved afterward. A longer trial is planned."
+  },
+  {
+    "id": "summarization-36",
+    "category": "summarization",
+    "prompt": "Summarize in two sentences: Trial 37 tested an invented water filter. It ran for 14 days. The team replaced one valve on day 6. Flow improved afterward. A longer trial is planned."
+  },
+  {
+    "id": "summarization-37",
+    "category": "summarization",
+    "prompt": "Summarize in two sentences: Trial 38 tested an invented water filter. It ran for 14 days. The team replaced one valve on day 6. Flow improved afterward. A longer trial is planned."
+  },
+  {
+    "id": "summarization-38",
+    "category": "summarization",
+    "prompt": "Summarize in two sentences: Trial 39 tested an invented water filter. It ran for 14 days. The team replaced one valve on day 6. Flow improved afterward. A longer trial is planned."
+  },
+  {
+    "id": "summarization-39",
+    "category": "summarization",
+    "prompt": "Summarize in two sentences: Trial 40 tested an invented water filter. It ran for 14 days. The team replaced one valve on day 6. Flow improved afterward. A longer trial is planned."
+  },
+  {
+    "id": "extraction-00",
+    "category": "extraction",
+    "prompt": "Return JSON with trial, units and status from this invented record: trial=1; units=10; status=ready."
+  },
+  {
+    "id": "extraction-01",
+    "category": "extraction",
+    "prompt": "Return JSON with trial, units and status from this invented record: trial=2; units=11; status=ready."
+  },
+  {
+    "id": "extraction-02",
+    "category": "extraction",
+    "prompt": "Return JSON with trial, units and status from this invented record: trial=3; units=12; status=ready."
+  },
+  {
+    "id": "extraction-03",
+    "category": "extraction",
+    "prompt": "Return JSON with trial, units and status from this invented record: trial=4; units=13; status=ready."
+  },
+  {
+    "id": "extraction-04",
+    "category": "extraction",
+    "prompt": "Return JSON with trial, units and status from this invented record: trial=5; units=14; status=ready."
+  },
+  {
+    "id": "extraction-05",
+    "category": "extraction",
+    "prompt": "Return JSON with trial, units and status from this invented record: trial=6; units=15; status=ready."
+  },
+  {
+    "id": "extraction-06",
+    "category": "extraction",
+    "prompt": "Return JSON with trial, units and status from this invented record: trial=7; units=16; status=ready."
+  },
+  {
+    "id": "extraction-07",
+    "category": "extraction",
+    "prompt": "Return JSON with trial, units and status from this invented record: trial=8; units=17; status=ready."
+  },
+  {
+    "id": "extraction-08",
+    "category": "extraction",
+    "prompt": "Return JSON with trial, units and status from this invented record: trial=9; units=18; status=ready."
+  },
+  {
+    "id": "extraction-09",
+    "category": "extraction",
+    "prompt": "Return JSON with trial, units and status from this invented record: trial=10; units=19; status=ready."
+  },
+  {
+    "id": "extraction-10",
+    "category": "extraction",
+    "prompt": "Return JSON with trial, units and status from this invented record: trial=11; units=20; status=ready."
+  },
+  {
+    "id": "extraction-11",
+    "category": "extraction",
+    "prompt": "Return JSON with trial, units and status from this invented record: trial=12; units=21; status=ready."
+  },
+  {
+    "id": "extraction-12",
+    "category": "extraction",
+    "prompt": "Return JSON with trial, units and status from this invented record: trial=13; units=22; status=ready."
+  },
+  {
+    "id": "extraction-13",
+    "category": "extraction",
+    "prompt": "Return JSON with trial, units and status from this invented record: trial=14; units=23; status=ready."
+  },
+  {
+    "id": "extraction-14",
+    "category": "extraction",
+    "prompt": "Return JSON with trial, units and status from this invented record: trial=15; units=24; status=ready."
+  },
+  {
+    "id": "extraction-15",
+    "category": "extraction",
+    "prompt": "Return JSON with trial, units and status from this invented record: trial=16; units=25; status=ready."
+  },
+  {
+    "id": "extraction-16",
+    "category": "extraction",
+    "prompt": "Return JSON with trial, units and status from this invented record: trial=17; units=26; status=ready."
+  },
+  {
+    "id": "extraction-17",
+    "category": "extraction",
+    "prompt": "Return JSON with trial, units and status from this invented record: trial=18; units=27; status=ready."
+  },
+  {
+    "id": "extraction-18",
+    "category": "extraction",
+    "prompt": "Return JSON with trial, units and status from this invented record: trial=19; units=28; status=ready."
+  },
+  {
+    "id": "extraction-19",
+    "category": "extraction",
+    "prompt": "Return JSON with trial, units and status from this invented record: trial=20; units=29; status=ready."
+  },
+  {
+    "id": "extraction-20",
+    "category": "extraction",
+    "prompt": "Return JSON with trial, units and status from this invented record: trial=21; units=30; status=ready."
+  },
+  {
+    "id": "extraction-21",
+    "category": "extraction",
+    "prompt": "Return JSON with trial, units and status from this invented record: trial=22; units=31; status=ready."
+  },
+  {
+    "id": "extraction-22",
+    "category": "extraction",
+    "prompt": "Return JSON with trial, units and status from this invented record: trial=23; units=32; status=ready."
+  },
+  {
+    "id": "extraction-23",
+    "category": "extraction",
+    "prompt": "Return JSON with trial, units and status from this invented record: trial=24; units=33; status=ready."
+  },
+  {
+    "id": "extraction-24",
+    "category": "extraction",
+    "prompt": "Return JSON with trial, units and status from this invented record: trial=25; units=34; status=ready."
+  },
+  {
+    "id": "extraction-25",
+    "category": "extraction",
+    "prompt": "Return JSON with trial, units and status from this invented record: trial=26; units=35; status=ready."
+  },
+  {
+    "id": "extraction-26",
+    "category": "extraction",
+    "prompt": "Return JSON with trial, units and status from this invented record: trial=27; units=36; status=ready."
+  },
+  {
+    "id": "extraction-27",
+    "category": "extraction",
+    "prompt": "Return JSON with trial, units and status from this invented record: trial=28; units=37; status=ready."
+  },
+  {
+    "id": "extraction-28",
+    "category": "extraction",
+    "prompt": "Return JSON with trial, units and status from this invented record: trial=29; units=38; status=ready."
+  },
+  {
+    "id": "extraction-29",
+    "category": "extraction",
+    "prompt": "Return JSON with trial, units and status from this invented record: trial=30; units=39; status=ready."
+  },
+  {
+    "id": "extraction-30",
+    "category": "extraction",
+    "prompt": "Return JSON with trial, units and status from this invented record: trial=31; units=40; status=ready."
+  },
+  {
+    "id": "extraction-31",
+    "category": "extraction",
+    "prompt": "Return JSON with trial, units and status from this invented record: trial=32; units=41; status=ready."
+  },
+  {
+    "id": "extraction-32",
+    "category": "extraction",
+    "prompt": "Return JSON with trial, units and status from this invented record: trial=33; units=42; status=ready."
+  },
+  {
+    "id": "extraction-33",
+    "category": "extraction",
+    "prompt": "Return JSON with trial, units and status from this invented record: trial=34; units=43; status=ready."
+  },
+  {
+    "id": "extraction-34",
+    "category": "extraction",
+    "prompt": "Return JSON with trial, units and status from this invented record: trial=35; units=44; status=ready."
+  },
+  {
+    "id": "extraction-35",
+    "category": "extraction",
+    "prompt": "Return JSON with trial, units and status from this invented record: trial=36; units=45; status=ready."
+  },
+  {
+    "id": "extraction-36",
+    "category": "extraction",
+    "prompt": "Return JSON with trial, units and status from this invented record: trial=37; units=46; status=ready."
+  },
+  {
+    "id": "extraction-37",
+    "category": "extraction",
+    "prompt": "Return JSON with trial, units and status from this invented record: trial=38; units=47; status=ready."
+  },
+  {
+    "id": "extraction-38",
+    "category": "extraction",
+    "prompt": "Return JSON with trial, units and status from this invented record: trial=39; units=48; status=ready."
+  },
+  {
+    "id": "extraction-39",
+    "category": "extraction",
+    "prompt": "Return JSON with trial, units and status from this invented record: trial=40; units=49; status=ready."
+  }
+]
