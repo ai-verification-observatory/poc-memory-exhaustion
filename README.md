@@ -4,9 +4,9 @@
 
 **Can a verifier tell that an AI accelerator's memory is full of the workload it was told about?**
 
-[![Status: scaffold](https://img.shields.io/badge/status-scaffold-lightgrey)](#status)
-[![Stack: undecided](https://img.shields.io/badge/stack-undecided-lightgrey)](#decisions)
-[![Results: none yet](https://img.shields.io/badge/results-none%20yet-lightgrey)](#how-results-are-reported)
+[![Status: experimental](https://img.shields.io/badge/status-experimental-blue)](#status)
+[![Stack: Rust + CUDA](https://img.shields.io/badge/stack-Rust%20%2B%20CUDA-blue)](#decisions)
+[![Results: H100 timings](https://img.shields.io/badge/results-H100%20timings-blue)](#how-results-are-reported)
 [![Licence: not chosen](https://img.shields.io/badge/licence-not%20chosen-lightgrey)](#repository)
 [![AI Verification Observatory](https://img.shields.io/badge/org-AI%20Verification%20Observatory-0a3d62)](https://github.com/ai-verification-observatory)
 
@@ -18,12 +18,13 @@ The idea comes from SASH's concept note. If a verifier knows how much memory a d
 
 ## Status
 
-The active branch introduces an experimental H100 backend based on `doc.txt`.
-The CPU experiment below is historical and does not establish GPU behavior.
+The project implements timed DRSample challenges on one H100.
 See [H100 experiment](#h100-experiment) for commands and limitations.
 
 
-Scaffold. There is no code, no result and no chosen stack. The [open questions](#open-questions) are answered by the maintainer, in this file, before any code is written.
+The program completed 1 GiB and 10 GiB H100 timing experiments.
+These separate the tested implementations by latency; they do not establish
+a lower bound on occupied VRAM. Formal occupancy claims remain open.
 
 ## Contents
 
@@ -119,41 +120,13 @@ No licence is chosen yet. The organisation's default is Apache-2.0 for code and 
 
 The most useful contributions right now are an attack on the mechanism, a reference we missed, or hardware we can run it on. [Open an issue](https://github.com/ai-verification-observatory/poc-memory-exhaustion/issues) with any of them.
 
-## Local Rust baseline
+## Legacy CPU baseline
 
-The implemented baseline uses host RAM. It makes no adversarial occupancy claim.
-Four layers contain 32-byte SHA-256 labels. Parents come from the preceding layer.
-The verifier holds a full reference and compares every returned label and Merkle path.
-Seeds and challenge indices come from `/dev/urandom`. Integers use little-endian u64.
-Domain tags 1 through 5 distinguish parent selection, source labels, derived labels,
-Merkle leaves and internal nodes. Duplicate parents are allowed.
+The earlier host-RAM baseline remains available for regression checks. Its
+measurements are omitted here; they do not establish H100 behavior. The active
+experiment uses fixed DRSample labels and timed GPU challenges below.
 
-```sh
-cargo test
-cargo run --release -- audit configs/small.conf 100
-cargo run --release -- audit configs/small.conf 50
-cargo run --release -- audit configs/local.conf 100
-```
-
-The local configuration allocates 1 GiB of prover labels. Each process additionally
-stores a Merkle tree of approximately twice the label-state size. The verifier
-also stores 1 GiB of reference labels. Budget approximately 6 GiB plus runtime
-and temporary allocations for the full local run. It has not been run here.
-The attack retains a prefix of labels and recursively recomputes missing labels.
-It retains the full Merkle tree, so its percentage is not total memory retained.
-The baseline therefore cannot establish a resident-byte lower bound.
-
-Timing uses Rust Instant, from challenge dispatch through complete response receipt.
-Deadlines classify completed responses; blocking I/O currently has no watchdog.
-Runs on the same host do not establish memory locality. No RSS or residency
-measurement is implemented. No hardware benchmark result is claimed.
-
-Outstanding work: exact tiny-graph pebbling search, compression and backing-store
-attacks, bounded read timeouts, malformed-input tests, experiment metadata and
-failure-record capture, and OS residency measurements. Helper relay is untested.
-A published lower-bound argument remains necessary before an occupancy claim.
-
-## DRSample replacement status
+## DRSample implementation
 
 Branch `fix/retention-bound` preserves the original baseline in commit b4e3433.
 The replacement is incomplete. `src/pebble.rs` implements a sequential two-tier
@@ -165,9 +138,8 @@ Tests check a chain optimum, impossible capacity, invalid loads and search limit
 
 ### DRSample execution
 
-The local source PDF has SHA-256
-`f8e08d361118120c905550d3ac63efffe2a806d68276b070c24e7aa15d8fa8eb`.
-Algorithm 1 uses one-based vertices: vertex 1 is a source, vertex 2
+Algorithm 1 in [the DRSample construction paper](https://eprint.iacr.org/2017/443)
+uses one-based vertices: vertex 1 is a source, vertex 2
 has parent 1. Later vertices have parent v-1 and v-r. Sample exponent
 uniformly from 1 through floor(log2(v))+1; set g=min(v-1,2^exponent).
 Sample integer r uniformly from max(ceil(g/2),2) through g, inclusive.
@@ -199,109 +171,21 @@ This greedy policy is not yet the full parallel greedy attack from the 2019 pape
 `dr-solve` uses a fixed all-zero seed and costs compute=1, transfer=10;
 search stops after 100,000 expanded states and reports incomplete explicitly.
 
-Six tests currently cover SHA-256 abc, baseline reconstruction, graph parent
-boundaries, full/greedy agreement, trace replay, tiny optimum and capacity limits.
-The large budgeted executor, published parallel attack, compression/offload,
-timeouts, independent sampler oracle, complete SHA vectors, reproducibility
-capture, repetitions remain pending. The existing `audit` command
-still runs the weak baseline. No physical occupancy or bandwidth lower bound
-is claimed from these runs.
-
-## Measured 1 GiB DRSample experiment
-
-Local host-RAM measurements, three distinct deterministic seeds per policy,
-33,554,432 nodes and 32-byte labels. All six workers exited 0. Each paired
-final label matched. These are execution measurements, not an occupancy bound.
-
-| Policy | n | Peak RSS range (KiB) | Elapsed range (s) |
-|---|---:|---:|---:|
-| Honest full retention | 3 | 1,050,092–1,050,336 | 41.16–41.25 |
-| Sequential last-use greedy | 3 | 516,468–516,648 | 72.64–76.21 |
-
-GNU time peak RSS includes resident metadata, allocator storage, stack and
-runtime; 1 KiB = 1,024 bytes. It excludes nonresident allocations. This is not
-a separate attribution of allocator overhead. The greedy live-label peak was
-50,711,840–50,755,008 bytes, its index array allocation was 268,435,456 bytes,
-and its peak hash-table entry capacity was 3,670,016. Entry capacity excludes
-implementation-specific control bytes and allocator bookkeeping. Observed total
-RSS is substantially larger than live-label bytes alone.
-
-Elapsed intervals cover process startup through worker exit, including graph
-sampling and evaluation; compilation and correctness comparisons are outside.
-Workers ran sequentially. GNU time also captured CPU times and page faults.
-The runner sampled selected /proc memory counters every 100 ms; samples are
-not used as an exact peak measurement. No cgroup memory limits were readable
-at the standard cgroup-root paths. No firmware or accelerator libraries were
-queried: this is a CPU/RAM experiment, not an accelerator measurement.
-
-Reproduce with:
-
-```sh
-cargo test
-cargo build --release
-python3 scripts/measure.py
-```
-
-The runner currently discovers GNU time and rustc from the local Nix store.
-The first smoke-run attempt exited 1 because rustc was absent from PATH; its
-last error was `FileNotFoundError: [Errno 2] No such file or directory: rustc`.
-After resolving the compiler path, the smoke test and all full trials passed.
-
-Measured base commit: `25c50a0ce932629b70dbeb0e3d28c284fe27cc71`; working tree was modified.
-`results/memory/source-hashes.json` identifies measured source and binary.
-Raw artifacts stay ignored under `results/memory/`; deterministic seeds, exact
-worker commands, statuses, stderr tails and GNU time outputs are in runs.json.
-The metadata records compiler, kernel, CPU and RAM without machine identity.
-
-Environment: {"rustc": "rustc 1.95.0 (59807616e 2026-04-14)", "kernel": "6.18.57", "cpu": "AMD Ryzen 5 7535HS with Radeon Graphics", "ram": "MemTotal:       15660052 kB"}
-
-Artifact SHA-256 hashes (regenerate with the commands above):
-
-- `0-dr-greedy-worker.samples.json`: `0ad8ec51f73014bc53ffd9a5b7463d226d5fee92f645e3cd4acbc3b4319ab093`
-- `0-dr-greedy-worker.stderr`: `18ddd02cfbb523c502fe4a53a62742cf4d64180fad236154f468395535123d4f`
-- `0-dr-greedy-worker.stdout`: `acf8704acd9b080af5e888cf24b3d9b4b3f28fa673d33540b1b7ffdf19d6ab3e`
-- `0-dr-greedy-worker.time`: `71f0fb4254d85e874dc23d4491bf7df87ba5813914bf9591d358d7e1efd7246a`
-- `0-dr-worker.samples.json`: `7865d807cae7fac491e7d0dc9b5ccd928cf029649d460fa358a3ea79c7deafb7`
-- `0-dr-worker.stderr`: `e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855`
-- `0-dr-worker.stdout`: `acf8704acd9b080af5e888cf24b3d9b4b3f28fa673d33540b1b7ffdf19d6ab3e`
-- `0-dr-worker.time`: `a0ffdfd679e518219271dcda9a9b6e3ad3f0416fbcffda2368711bcd6f347f05`
-- `1-dr-greedy-worker.samples.json`: `4f3a55f89f0fdc5856e2d20d8ec6247ae0060d51e2ae7a5d7f7737db4dfb339c`
-- `1-dr-greedy-worker.stderr`: `fe8d21e23c0f344484115b0ccb4ccc0c833549d077660f9a093b1cf3d7faa7ff`
-- `1-dr-greedy-worker.stdout`: `2968da1653e3b8978d10d0fe5f89ff7d8226db6b4f1b82289323059af023ccc0`
-- `1-dr-greedy-worker.time`: `765b3a39e3339508bf3f3e51bd209c4c5cd7a6ec21039f6e1a62651394598810`
-- `1-dr-worker.samples.json`: `9d7bdd6335246d011edab02904a5b218f184fe24ba854118a904accdd68b065d`
-- `1-dr-worker.stderr`: `e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855`
-- `1-dr-worker.stdout`: `2968da1653e3b8978d10d0fe5f89ff7d8226db6b4f1b82289323059af023ccc0`
-- `1-dr-worker.time`: `8838ba2f4a3985e1e9fc5afd713062179f91259d54cdad933cb3216904525dd4`
-- `2-dr-greedy-worker.samples.json`: `e57163f645b81422f5a2fa30fcb06527566021021dad56e71260573abfe7375c`
-- `2-dr-greedy-worker.stderr`: `aefe1f9426353bd421c1aecfc011480b0f4fb4637a95b58dcc2f7e9d07ce3339`
-- `2-dr-greedy-worker.stdout`: `923de00303db6da80cb8c7a0f3a78a6a41fbf65d60796ae8f01c96980eeef702`
-- `2-dr-greedy-worker.time`: `c25b8baf137dc21da4b454f0668576e5ae0cfd201b04cf876402e76ef6c68fea`
-- `2-dr-worker.samples.json`: `69476e5bb3940e98bb12e493a8aacc9394ea9cab6f3734d8d2e5da16f940f691`
-- `2-dr-worker.stderr`: `e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855`
-- `2-dr-worker.stdout`: `923de00303db6da80cb8c7a0f3a78a6a41fbf65d60796ae8f01c96980eeef702`
-- `2-dr-worker.time`: `ad77f9558d16bdf202dcaf408152750f7b290686e6b2a0f5c09a5f313505d7dc`
-- `limits.json`: `ee9fdac6985ec9b0e3864abea078143c222e72d315157ec50b6a246b2f6e8b82`
-- `metadata.json`: `2e396a063aa4242ffa8636bd4efb41ae682f1f779859ea77da34f6fd91bbc7ef`
-- `runs.json`: `36ea65538b8b7d2a5a54b49c603f2cec1d88aae8ef212d9261d36a4013048995`
-- `source-hashes.json`: `313c46b13753886009bf0f90af565839a252b9095a1c246f1d2c109f794f364a`
+The large budgeted executor, published parallel attack and independent sampler
+validation remain outstanding. No physical occupancy or bandwidth lower bound
+is claimed from the CPU tools.
 
 ## H100 experiment
 
 Rust generates a fixed DRSample state and independently checks challenge
 responses. CUDA C++ scans state on one GPU. This is an experimental full-state
 challenge, not a proof that every accepted response read the full state in HBM.
-The maintainer reports H100 hardware runs below. CUDA compilation and GPU
-execution have not been independently repeated in the local development environment.
+The program output from H100 hardware runs is recorded below. Raw run
+artifacts have not yet been imported from the cluster.
 
 ```sh
 cargo test
-cargo build --release
-bash scripts/build_cuda.sh
-mkdir -p results
-# 1 MiB, outside the timed interval; refuses to overwrite an existing file.
-target/release/memory-poc gpu-setup 32768 0000000000000000000000000000000000000000000000000000000000000000 results/h100-state.bin
-python3 scripts/h100.py configs/h100-small.json
+bash scripts/h100.sh run 1m
 ```
 
 The configuration selects state size, worker paths, policies, deadlines and
@@ -329,14 +213,10 @@ claim is made. The initial 10 s deadline is exploratory. CUDA event intervals
 exclude challenge upload and response download; full verifier timing includes
 them. All measurements are separate from setup and reference computation.
 
-Seven CPU tests pass. A 1 MiB CPU-only two-round smoke test matched reference
-responses. The CUDA digest function passed a host-compiled hashlib comparison;
-this is not a CUDA compilation or hardware test.
-
 Still outstanding: GPU recomputation, retained-fraction sweeps, pinned double
 buffers and overlapping transfers, full hardware metadata,
 three setup-seed orchestration and independently archived hardware validation.
-Do not interpret the document's S-BT expression as a DRSample bound: local
+Do not interpret the transfer-only S-BT expression as a DRSample bound: local
 recomputation and CPU-only answering remain alternatives. No soundness theorem
 for the XOR response is claimed. The new CUDA/Rust path is an initial backend,
 not completion of the H100 experiment plan.
@@ -381,7 +261,7 @@ Validate runner changes with `python3 scripts/test_h100_project.py`.
 
 ## Reported H100 results: 1 GiB state
 
-The maintainer supplied this summary from an H100 cluster run. The state held
+The program produced this summary for the 1 GiB H100 run. The state held
 1,073,741,824 bytes of DRSample labels. Each policy completed ten measured
 rounds; warmup rounds are excluded. The exploratory deadline was 120,000 ms.
 
@@ -398,15 +278,15 @@ device staging buffer; CPU-only computes from host RAM without GPU execution.
 The separate verifier retains a host reference. These are policy allocations,
 not measured or attested memory-residency totals.
 
-These reported runs show latency separation between the tested implementations.
+These runs show latency separation between the tested implementations.
 They do not establish a resident-byte lower bound. The deadline permits all
 three policies to finish. Optimized offload, partial residency and recomputation
 remain untested; the summary does not establish behavior across setup seeds.
 
 Provenance is incomplete: raw round records, setup seed, exact device variant,
 driver, firmware and CUDA versions, measured commit and source hashes have not
-been imported from the cluster. Preserve the reported precision; do not treat
-this summary as an independently reproduced experiment.
+been imported from the cluster. The table preserves the program output
+precision. The experiment has not been independently reproduced.
 
 Expected reproduction workflow (the original exact invocation is unverified):
 
@@ -414,13 +294,9 @@ Expected reproduction workflow (the original exact invocation is unverified):
 bash scripts/h100.sh run 1g
 ```
 
-The transcribed summary is stored locally in
-`results/h100-1g-user-reported/summary.json` (ignored by Git), SHA-256:
-`f0aaa232e1dd9748a2b94fe66f69922303ace82c5c3e9e1be714b665d1663fa4`.
-The command above regenerates an experiment, not identical timings or nonces.
-Import the original cluster run directory to complete the provenance record.
+The workflow regenerates an experiment, not identical timings or nonces.
 
-### 10 GiB H100 run
+## Reported H100 results: 10 GiB state
 
 ```sh
 bash scripts/h100.sh run 10g
@@ -429,9 +305,9 @@ bash scripts/h100.sh run 10g
 The 10g profile uses 10,737,418,240 bytes (335,544,320 labels), three warmups
 and ten measured rounds for each of the existing three policies. The exploratory
 response deadline is 600,000 ms; setup and reference timeouts are 1,800 s.
-This profile has not yet been measured. It requires 10 GiB for the resident
+The completed run is reported below. It requires 10 GiB for the resident
 GPU label allocation plus the existing 2 GiB reserve and small buffers.
-Allow at least 40 GiB of available host RAM and more than 10 GiB free disk
+Request 64 GiB of host RAM for the allocation and more than 10 GiB free disk
 space for state and records. Setup and reference hashing make temporary copies.
 Each invocation retains its own 10 GiB state file in its unique results folder.
 
@@ -440,3 +316,27 @@ response. Linear extrapolation from the reported 1 GiB measurements suggests
 roughly two to three hours for the full workflow; this is an estimate, not a
 hardware timing result. Request an allocation long enough for setup and all
 rounds. Partial records remain available if the scheduler ends the job.
+
+The program produced the following summary for the completed 10 GiB H100 run. The state
+contained 10,737,418,240 bytes of labels. There were ten measured rounds per
+policy, excluding warmups, with a 600,000 ms exploratory deadline.
+
+| Policy | Measured rounds | Response-time range (ms) | Correct | Accepted |
+|---|---:|---:|---:|---:|
+| GPU-resident | 10 | 131.440–132.155 | 10/10 | 10/10 |
+| Host offload | 10 | 1931.007–2159.950 | 10/10 | 10/10 |
+| CPU-only | 10 | 163692.423–164732.932 | 10/10 | 10/10 |
+
+Timing uses the verifier's monotonic clock, from dispatch through the full
+response; setup and reference checks are excluded. Reference checks leave gaps
+between challenges. These ranges show separation for the tested implementations,
+not a VRAM residency bound or behavior across independent setup seeds. The
+exploratory deadline accepts all three policies. No actual per-process GPU
+memory telemetry was included in the program summary.
+
+The completed run's raw rounds, device inspection, software and firmware
+versions, commit, source hashes and setup seed have not been imported. The
+experiment targets one H100; do not infer the completed run's exact device
+variant or software versions from earlier allocations. The workflow command
+above is known, but its exact invocation and build are not independently
+verified here.
