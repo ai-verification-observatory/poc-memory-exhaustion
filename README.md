@@ -97,7 +97,7 @@ The longer-term aim is to layer all three. So the challenge interface here stays
 | Komargodski, Weinstein, [Proofs of Useful Work from Arbitrary Matrix Multiplication](https://arxiv.org/abs/2504.09971) | The compute-side counterpart. |
 | Monfared, Ganji, Holcomb, Tajik, [Timing and Memory Telemetry on GPUs for AI Governance](https://arxiv.org/abs/2602.09369) (February 2026) | Software-only, timing-based probes of a GPU, including a memory probe. |
 | Cankaya, [Forcing memory use in AI inference to prevent sandbagging in memory accounting](https://lucidcomputing.substack.com/p/forcing-memory-use-in-ai-inference) (November 2026) | Lab notes. An output-preserving rotation of the residual-side weights, in a direction the prover does not choose, so hidden compressibility in the weights cannot shrink the memory inference needs; timed memory challenges are planned. Tested on Qwen models only. |
-| Kubů, [Proof of useful work for verifying AI treaties](https://ondrejkubu.github.io/writing/pouw-verification.html) (October 2026) | A literature review. Compares the memory probes above and lists memory-bound work as an open problem. |
+| Kubů, [Proof of useful work for verifying AI treaties](https://ondrejkubu.github.io/writing/pouw-verification.html) (October 2026) | A literature review. Compares published memory probes and lists memory-bound work as an open problem. |
 
 Missing something? [Open an issue](https://github.com/ai-verification-observatory/poc-memory-exhaustion/issues).
 
